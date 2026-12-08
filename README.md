@@ -1,16 +1,58 @@
-# React + Vite
+# Портфолио с фильтрами
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Домашнее задание Нетологии, курс RA-16 «React»: блок «События и состояние».
+Задание: https://github.com/netology-code/ra16-homeworks/tree/ra-new/events-state/filter
 
-Currently, two official plugins are available:
+## Демо
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+https://jusnd.github.io/ra16-events-state-filter/
 
-## React Compiler
+Сайт опубликован через GitHub Pages из ветки `gh-pages` (собранный `dist`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Описание
 
-## Expanding the Oxlint configuration
+Приложение отображает портфолио проектов с фильтрацией по категориям:
+**All**, **Websites**, **Flayers**, **Business Cards**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Архитектура — три компонента:
+
+- `Portfolio` — классовый компонент с состоянием. Хранит активный фильтр
+  (`state.selected`), список проектов и список категорий. Фильтрует проекты
+  и передаёт данные и обработчики дочерним компонентам.
+- `Toolbar` — функциональный компонент. Получает `filters`, `selected`,
+  `onSelectFilter` и отображает кнопки-фильтры; активный фильтр выделен.
+- `ProjectList` — функциональный компонент. Получает `projects`
+  и отображает карточки проектов.
+
+Данные передаются сверху вниз через пропсы, выбор фильтра — снизу вверх
+через callback `onSelectFilter`.
+
+## Запуск
+
+```bash
+npm install
+npm run dev
+```
+
+После запуска откройте адрес из консоли (обычно http://localhost:5173).
+
+Сборка production-версии:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Структура
+
+```
+src/
+  components/
+    Portfolio.jsx    — компонент с состоянием (класс)
+    Toolbar.jsx      — панель фильтров (функция)
+    ProjectList.jsx  — список проектов (функция)
+  data/
+    projects.js      — набор данных проектов
+  App.jsx            — точка сборки
+  App.css            — стили (тёмная тема, masonry-сетка)
+```
